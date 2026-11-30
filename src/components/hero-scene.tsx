@@ -5,9 +5,9 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 function Sculpture() {
-  const sculpture = useRef<THREE.Group>(null);
-  const orbit = useRef<THREE.Group>(null);
-  const innerOrbit = useRef<THREE.Group>(null);
+  const sculpture = useRef<THREE.Group | null>(null);
+  const orbit = useRef<THREE.Group | null>(null);
+  const innerOrbit = useRef<THREE.Group | null>(null);
 
   useFrame((state, delta) => {
     if (sculpture.current) {
