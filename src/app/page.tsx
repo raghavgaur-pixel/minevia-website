@@ -24,7 +24,7 @@ export default function Home() {
             <h1>
               Find your
               <br />
-              <em><ScrambleText value="own world." /></em>
+              <em><ScrambleText value="own world.">own world.</ScrambleText></em>
             </h1>
             <p className="hero-description">
               A shared world. Good people. Stories worth coming back for.
