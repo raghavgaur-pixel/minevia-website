@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Minevia — Make Your Mark",
+  title: "Minevia — Find Your Own World",
   description:
-    "An independent space to connect, create, and shape the communities you care about.",
+    "A different kind of community. Built around the people who make every moment worth coming back for.",
   applicationName: "Minevia",
   icons: {
     icon: "/minevia-mark.svg",
