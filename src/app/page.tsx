@@ -1,62 +1,88 @@
 import { HeroVisual } from "@/components/hero-visual";
 import { SiteHeader } from "@/components/site-header";
 
-const pillars = [
+const principles = [
   {
-    number: "01",
-    label: "PEOPLE FIRST",
-    title: "Find your people.",
-    description:
-      "A community is more than a list of usernames. It is the conversations, creators, and familiar names that make a place feel alive.",
-    art: "art-constellation",
+    index: "01",
+    title: "A place to belong.",
+    copy: "Good communities are built from familiar names, unexpected conversations, and the feeling that you are part of something.",
+    symbol: "orbit",
   },
   {
-    number: "02",
-    label: "ONE IDENTITY",
-    title: "Bring your whole self.",
-    description:
-      "Your presence should go beyond a single session. Keep the people, connections, and parts of your identity that matter in one place.",
-    art: "art-orbit",
+    index: "02",
+    title: "One identity. Everywhere.",
+    copy: "Your presence should travel with you. The people you meet and the identity you build deserve a home beyond a single session.",
+    symbol: "signal",
   },
   {
-    number: "03",
-    label: "BUILT TOGETHER",
-    title: "Make it mean something.",
-    description:
-      "From important updates to member conversations, give the community a voice and the tools to keep it healthy.",
-    art: "art-grid",
+    index: "03",
+    title: "Made by its people.",
+    copy: "The best spaces keep changing. Members shape the culture, staff keep it healthy, and every voice has room to matter.",
+    symbol: "nodes",
   },
 ];
 
+function PrincipleSymbol({ kind }: { kind: string }) {
+  if (kind === "orbit") {
+    return (
+      <div className="symbol-orbit" aria-hidden="true">
+        <i />
+        <i />
+        <b />
+      </div>
+    );
+  }
+  if (kind === "signal") {
+    return (
+      <div className="symbol-signal" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <b />
+      </div>
+    );
+  }
+  return (
+    <div className="symbol-nodes" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <b />
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <main>
+    <main className="site-shell">
       <SiteHeader />
 
       <section className="hero-shell" id="home">
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-halo" aria-hidden="true" />
         <HeroVisual />
+        <div className="hero-veil" aria-hidden="true" />
+        <div className="hero-grain" aria-hidden="true" />
+
+        <div className="hero-meta hero-meta-top">
+          <span className="meta-line" />
+          <span>01 / THE MINEVIA PROJECT</span>
+        </div>
 
         <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-mark" />
-            <span>INDEPENDENT BY DESIGN</span>
-            <span className="eyebrow-divider">/</span>
-            <span>BUILT AROUND PEOPLE</span>
+          <div className="hero-kicker">
+            <span className="kicker-pulse" />
+            <span>MORE THAN A PLACE TO PLAY</span>
           </div>
 
-          <h1 className="hero-title">
-            <span>MAKE</span>
-            <span className="hero-title-second">
-              <span>YOUR</span>
-              <span className="hero-title-outline">MARK.</span>
-            </span>
+          <h1>
+            FIND YOUR
+            <br />
+            <em>OWN WORLD.</em>
           </h1>
 
           <p className="hero-description">
-            An independent space to connect, create, and shape the communities
-            you care about.
+            A different kind of community. Built around the people who make
+            every moment worth coming back for.
           </p>
 
           <div className="hero-actions">
@@ -66,160 +92,153 @@ export default function Home() {
                 <path d="M4 16 16 4M6 4h10v10" />
               </svg>
             </a>
-            <a className="button-text" href="#community">
-              GET TO KNOW US <span aria-hidden="true">↓</span>
+            <a className="button-quiet" href="#community">
+              <span>GET TO KNOW US</span>
+              <span className="quiet-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
 
-        <div className="hero-side-note">
-          <span className="side-note-line" />
-          <span>LESS NOISE. MORE MEANING.</span>
+        <div className="hero-side-label">
+          <span>AN OPEN WORLD / A SHARED SPACE</span>
+          <i />
         </div>
 
         <div className="hero-bottom">
-          <div className="hero-bottom-note">
-            <span className="micro-label">A DIFFERENT KIND OF PLACE</span>
-            <span>Made for the moments between the moments.</span>
+          <div className="hero-bottom-left">
+            <span className="bottom-index">MV—001</span>
+            <span className="bottom-copy">A COMMUNITY IN CONSTANT MOTION.</span>
           </div>
           <a className="scroll-cue" href="#vision">
             <span>SCROLL TO EXPLORE</span>
-            <span className="scroll-cue-line" />
+            <i><b /></i>
           </a>
-          <span className="hero-coordinate">MV / 001 — THE BEGINNING</span>
+          <div className="hero-bottom-right">
+            <span>INTERACTIVE ENVIRONMENT</span>
+            <span className="bottom-coordinates">00° 00′ / 00° 00′</span>
+          </div>
+        </div>
+
+        <div className="hero-crosshair" aria-hidden="true">
+          <span />
+          <span />
         </div>
       </section>
 
-      <section className="vision-section section-wrap" id="vision">
-        <div className="section-topline">
-          <span>01 — THE VISION</span>
-          <span>A PLACE TO COME BACK TO</span>
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <span key={index}>
+              PEOPLE MAKE THE PLACE <i>✳</i> FIND YOUR OWN WORLD <i>✳</i> STAY A LITTLE LONGER <i>✳</i>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="vision-section" id="vision">
+        <div className="section-index">
+          <span>02 / THE IDEA</span>
+          <span>BUILT AROUND PEOPLE</span>
         </div>
 
-        <div className="vision-layout">
-          <h2 className="vision-title">
-            The best part
-            <br />
-            of any world is
-            <br />
-            <span>who you share it with.</span>
-          </h2>
-          <div className="vision-copy">
-            <span className="copy-index">A NOTE ON MINEVIA</span>
+        <div className="vision-main">
+          <div className="vision-heading">
+            <p className="section-kicker">THE WORLD IS ONLY THE BEGINNING</p>
+            <h2>
+              It&apos;s not
+              <br />
+              where you go.
+              <br />
+              It&apos;s <span>who&apos;s there.</span>
+            </h2>
+          </div>
+
+          <div className="vision-aside">
+            <div className="aside-mark">
+              <img src="/minevia-mark.svg" alt="" />
+            </div>
             <p>
-              We believe the people make the place. Minevia is being shaped as
-              a home for the friendships, conversations, and shared experiences
-              that make a community worth being part of.
+              Minevia is being shaped into a home for the people behind the
+              usernames — a place for identity, conversation, shared moments,
+              and everything that makes a community feel like yours.
             </p>
-            <a href="#experience" className="inline-link">
-              WHAT WE BELIEVE <span aria-hidden="true">↗</span>
+            <a href="#community" className="text-link">
+              THE NEXT CHAPTER <span>↗</span>
             </a>
           </div>
         </div>
 
-        <div className="vision-rule">
-          <span />
-          <span className="vision-rule-label">BUILT FOR PEOPLE, NOT JUST PROFILES</span>
+        <div className="vision-footer">
+          <span>NO TWO STORIES ARE THE SAME.</span>
+          <span>THAT&apos;S THE POINT.</span>
         </div>
       </section>
 
-      <section className="experience-section section-wrap" id="experience">
-        <div className="section-topline">
-          <span>02 — THE EXPERIENCE</span>
-          <span>THREE THINGS THAT MATTER</span>
+      <section className="principles-section" id="community">
+        <div className="section-index">
+          <span>03 / WHAT MAKES IT</span>
+          <span>THREE SIDES OF THE SAME WORLD</span>
         </div>
 
-        <div className="experience-heading">
+        <div className="principles-heading">
           <h2>
-            A better kind
+            A world worth
             <br />
-            of <span>connected.</span>
+            <span>being part of.</span>
           </h2>
           <p>
-            Not another feed to keep up with. A considered space for the things
-            that actually bring people together.
+            The details matter. The people matter more. This is the foundation
+            we&apos;re building on.
           </p>
         </div>
 
-        <div className="pillar-grid">
-          {pillars.map((pillar) => (
-            <article className="pillar-card" key={pillar.number}>
-              <div className="pillar-card-top">
-                <span>{pillar.number} / 03</span>
-                <span>{pillar.label}</span>
+        <div className="principles-grid">
+          {principles.map((item) => (
+            <article className="principle-card" key={item.index}>
+              <div className="principle-top">
+                <span>{item.index} / 03</span>
+                <span>THE MINEVIA PRINCIPLES</span>
               </div>
-              <div className={"pillar-art " + pillar.art} aria-hidden="true">
-                {pillar.art === "art-constellation" && (
-                  <>
-                    <i className="constellation-line line-one" />
-                    <i className="constellation-line line-two" />
-                    <i className="constellation-line line-three" />
-                    <i className="constellation-dot dot-one" />
-                    <i className="constellation-dot dot-two" />
-                    <i className="constellation-dot dot-three" />
-                    <i className="constellation-dot dot-four" />
-                    <i className="constellation-dot dot-five" />
-                  </>
-                )}
-                {pillar.art === "art-orbit" && (
-                  <>
-                    <i className="orbit-ring orbit-ring-one" />
-                    <i className="orbit-ring orbit-ring-two" />
-                    <i className="orbit-core" />
-                  </>
-                )}
-                {pillar.art === "art-grid" && (
-                  <>
-                    <i className="grid-shape grid-shape-one" />
-                    <i className="grid-shape grid-shape-two" />
-                    <i className="grid-shape grid-shape-three" />
-                  </>
-                )}
+              <div className="principle-art">
+                <PrincipleSymbol kind={item.symbol} />
               </div>
-              <div className="pillar-card-bottom">
-                <h3>{pillar.title}</h3>
-                <p>{pillar.description}</p>
+              <div className="principle-bottom">
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="community-section" id="community">
-        <div className="community-inner">
-          <div className="community-orbit" aria-hidden="true">
-            <span className="community-orbit-ring ring-a" />
-            <span className="community-orbit-ring ring-b" />
-            <span className="community-orbit-ring ring-c" />
-            <span className="community-orbit-core" />
-          </div>
-          <div className="community-content">
-            <div className="eyebrow">
-              <span className="eyebrow-mark" />
-              <span>03 — THE COMMUNITY</span>
-            </div>
-            <h2>
-              THERE'S
-              <br />
-              ROOM FOR
-              <br />
-              <span>YOU HERE.</span>
-            </h2>
-            <p>
-              The next chapter of Minevia is being built around its people.
-              Come be part of what it becomes.
-            </p>
-            <a className="button-light" href="#home">
-              <span>BACK TO THE TOP</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M10 16V4M4 10l6-6 6 6" />
-              </svg>
-            </a>
-          </div>
-          <div className="community-foot">
-            <span>MAKE YOUR MARK.</span>
-            <span>MINEVIA — AN OPEN INVITATION</span>
-          </div>
+      <section className="final-section">
+        <div className="final-orbit" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <b />
+        </div>
+        <div className="final-content">
+          <p className="section-kicker">04 / YOUR PLACE IN IT</p>
+          <h2>
+            COME FIND
+            <br />
+            <span>YOUR PEOPLE.</span>
+          </h2>
+          <p>
+            The next chapter of Minevia starts with the community that makes it
+            what it is.
+          </p>
+          <a className="button-light" href="#home">
+            <span>BACK TO THE BEGINNING</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 16V4M4 10l6-6 6 6" />
+            </svg>
+          </a>
+        </div>
+        <div className="final-footer">
+          <span>MINEVIA — AN OPEN INVITATION</span>
+          <span>MAKE YOURSELF AT HOME.</span>
         </div>
       </section>
 
