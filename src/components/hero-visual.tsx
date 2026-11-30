@@ -12,13 +12,9 @@ const HeroScene = dynamic(
 
 export function HeroVisual() {
   return (
-    <div className="hero-visual" aria-hidden="true">
-      <div className="hero-visual-glow" />
+    <div className="hero-visual" aria-label="Interactive monochrome architectural world">
+      <div className="scene-atmosphere" aria-hidden="true" />
       <HeroScene />
-      <div className="visual-index">
-        <span>OBJECT / 001</span>
-        <span>FORM IN MOTION</span>
-      </div>
     </div>
   );
 }
