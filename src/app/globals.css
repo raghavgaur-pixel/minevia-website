@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -33,7 +34,7 @@ body {
   margin: 0;
   background: var(--black);
   color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Manrope", Arial, Helvetica, sans-serif;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
@@ -239,6 +240,7 @@ button {
 
 .eyebrow {
   display: flex;
+  font-family: "DM Mono", monospace;
   align-items: center;
   gap: 11px;
   color: #b3b3b0;
@@ -460,6 +462,7 @@ button {
 
 .micro-label,
 .hero-coordinate {
+  font-family: "DM Mono", monospace;
   color: #747470;
   font-size: 8px;
   font-weight: 700;
@@ -506,6 +509,7 @@ button {
 
 .section-topline {
   display: flex;
+  font-family: "DM Mono", monospace;
   align-items: center;
   justify-content: space-between;
   padding-bottom: 19px;
@@ -660,6 +664,7 @@ button {
 
 .pillar-card-top {
   position: relative;
+  font-family: "DM Mono", monospace;
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -1005,6 +1010,7 @@ button {
 .footer-note,
 .footer-copy,
 .back-top {
+  font-family: "DM Mono", monospace;
   color: #777773;
   font-size: 8px;
   font-weight: 700;
