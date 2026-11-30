@@ -97,8 +97,7 @@ button {
 
 .has-custom-cursor,
 .has-custom-cursor body,
-.has-custom-cursor a,
-.has-custom-cursor button {
+.has-custom-cursor * {
   cursor: none !important;
 }
 
