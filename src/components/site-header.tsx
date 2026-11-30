@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 const links = [
-  { label: "The vision", href: "#vision" },
-  { label: "The experience", href: "#experience" },
-  { label: "Community", href: "#community" },
+  { label: "The world", href: "#home", index: "01" },
+  { label: "Our vision", href: "#vision", index: "02" },
+  { label: "Community", href: "#community", index: "03" },
 ];
 
 export function SiteHeader() {
@@ -20,11 +20,18 @@ export function SiteHeader() {
       <a className="brand" href="#home" aria-label="Minevia home" onClick={closeMenu}>
         <img src="/minevia-mark.svg" alt="" width="34" height="34" />
         <span>MINEVIA</span>
+        <i className="brand-dot" aria-hidden="true" />
       </a>
+
+      <div className="header-center">
+        <span className="header-orbit" aria-hidden="true" />
+        <span>AN INDEPENDENT COMMUNITY</span>
+      </div>
 
       <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={closeMenu}>
+            <span className="nav-index">{link.index}</span>
             {link.label}
           </a>
         ))}
