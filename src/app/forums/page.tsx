@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { ScrambleText } from "@/components/scramble-text";
 
@@ -27,6 +27,13 @@ export default function ForumsPage() {
   );
 
   const hasQuery = query.trim().length > 0;
+
+  useEffect(() => {
+    const requestedCategory = new URLSearchParams(window.location.search).get("category");
+    if (categories.some((category) => category.id === requestedCategory)) {
+      setActiveCategory(requestedCategory as CategoryId);
+    }
+  }, []);
 
   return (
     <main className="forum-page">
