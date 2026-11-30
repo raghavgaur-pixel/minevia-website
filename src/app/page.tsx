@@ -1,4 +1,3 @@
-import { CustomCursor } from "@/components/custom-cursor";
 import { HeroVisual } from "@/components/hero-visual";
 import { HorizontalExperience } from "@/components/horizontal-experience";
 import { ScrambleText } from "@/components/scramble-text";
@@ -127,7 +126,6 @@ export default function Home() {
           <a className="final-home-link" href="#home">BACK TO THE BEGINNING ↑</a>
         </section>
       </HorizontalExperience>
-      <CustomCursor />
     </main>
   );
 }
