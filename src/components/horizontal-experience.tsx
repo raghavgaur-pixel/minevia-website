@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 type HorizontalExperienceProps = {
   children: ReactNode;
@@ -12,64 +12,123 @@ export function HorizontalExperience({
   panelCount,
 }: HorizontalExperienceProps) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(0);
+  const wheelLockRef = useRef(false);
+  const wheelTimerRef = useRef<number | null>(null);
   const [activePanel, setActivePanel] = useState(0);
+
+  const syncPanel = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const width = track.clientWidth || window.innerWidth;
+    const next = Math.max(0, Math.min(panelCount - 1, Math.round(track.scrollLeft / width)));
+    activeRef.current = next;
+    setActivePanel(next);
+  }, [panelCount]);
+
+  const goToPanel = useCallback((index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const safeIndex = Math.max(0, Math.min(panelCount - 1, index));
+    activeRef.current = safeIndex;
+    setActivePanel(safeIndex);
+    track.scrollTo({
+      left: safeIndex * track.clientWidth,
+      behavior: "smooth",
+    });
+  }, [panelCount]);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    const updateActivePanel = () => {
-      const width = track.clientWidth || window.innerWidth;
-      const next = Math.round(track.scrollLeft / width);
-      setActivePanel(Math.max(0, Math.min(panelCount - 1, next)));
+    let scrollFrame = 0;
+
+    const onScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        syncPanel();
+        scrollFrame = 0;
+      });
     };
 
-    const handleWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+    const onWheel = (event: WheelEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target || !track.contains(target)) return;
+      if (target.closest("a, button, input, textarea, select, [data-native-scroll]")) return;
+
+      // Horizontal trackpad gestures are already handled by the native scroller.
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.15) return;
+      if (Math.abs(event.deltaY) < 6) return;
+
       event.preventDefault();
-      track.scrollLeft += event.deltaY * 1.12;
+      if (wheelLockRef.current) return;
+
+      wheelLockRef.current = true;
+      goToPanel(activeRef.current + (event.deltaY > 0 ? 1 : -1));
+
+      if (wheelTimerRef.current !== null) {
+        window.clearTimeout(wheelTimerRef.current);
+      }
+      wheelTimerRef.current = window.setTimeout(() => {
+        wheelLockRef.current = false;
+        wheelTimerRef.current = null;
+      }, 720);
     };
 
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (
         target?.isContentEditable ||
         target?.tagName === "INPUT" ||
         target?.tagName === "TEXTAREA" ||
         target?.tagName === "SELECT"
-      ) {
-        return;
-      }
+      ) return;
 
-      if (event.key === "ArrowRight" || event.key === "PageDown") {
+      if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+        if (event.key === " " && target?.tagName === "BUTTON") return;
         event.preventDefault();
-        goToPanel(activePanel + 1);
-      } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        goToPanel(activeRef.current + 1);
+      } else if (["ArrowLeft", "PageUp"].includes(event.key)) {
         event.preventDefault();
-        goToPanel(activePanel - 1);
+        goToPanel(activeRef.current - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        goToPanel(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        goToPanel(panelCount - 1);
       }
     };
 
-    track.addEventListener("wheel", handleWheel, { passive: false });
-    track.addEventListener("scroll", updateActivePanel, { passive: true });
-    window.addEventListener("keydown", handleKeyDown);
+    const onHashChange = () => {
+      const id = window.location.hash.slice(1);
+      const panel = Array.from(track.querySelectorAll<HTMLElement>(".horizontal-panel")).findIndex(
+        (element) => element.id === id,
+      );
+      if (panel >= 0) goToPanel(panel);
+    };
+
+    track.addEventListener("scroll", onScroll, { passive: true });
+    // Capture on window so the Three.js canvas cannot swallow the wheel gesture.
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("resize", onScroll);
+
+    const initialHash = window.location.hash;
+    if (initialHash) window.requestAnimationFrame(onHashChange);
 
     return () => {
-      track.removeEventListener("wheel", handleWheel);
-      track.removeEventListener("scroll", updateActivePanel);
-      window.removeEventListener("keydown", handleKeyDown);
+      track.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel, true);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("resize", onScroll);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      if (wheelTimerRef.current !== null) window.clearTimeout(wheelTimerRef.current);
     };
-  }, [activePanel, panelCount]);
-
-  function goToPanel(index: number) {
-    const track = trackRef.current;
-    if (!track) return;
-    const safeIndex = Math.max(0, Math.min(panelCount - 1, index));
-    track.scrollTo({
-      left: safeIndex * track.clientWidth,
-      behavior: "smooth",
-    });
-  }
+  }, [goToPanel, panelCount, syncPanel]);
 
   return (
     <div className="horizontal-experience">
@@ -77,12 +136,12 @@ export function HorizontalExperience({
         className="horizontal-track"
         ref={trackRef}
         tabIndex={0}
-        aria-label="Minevia introduction. Scroll horizontally to explore."
+        aria-label="Minevia introduction. Scroll or swipe horizontally to explore."
       >
         {children}
       </div>
 
-      <div className="stage-controls" aria-label="Homepage sections">
+      <div className="stage-controls" aria-label="Page sections">
         <button
           className="stage-arrow"
           type="button"
@@ -90,20 +149,12 @@ export function HorizontalExperience({
           onClick={() => goToPanel(activePanel - 1)}
           disabled={activePanel === 0}
         >
-          <span aria-hidden="true">←</span>
+          ←
         </button>
-        <div className="stage-indicators">
-          {Array.from({ length: panelCount }).map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              className={index === activePanel ? "stage-indicator is-active" : "stage-indicator"}
-              aria-label={"Go to section " + (index + 1)}
-              aria-current={index === activePanel ? "step" : undefined}
-              onClick={() => goToPanel(index)}
-            />
-          ))}
+        <div className="stage-progress" aria-hidden="true">
+          <span style={{ transform: "scaleX(" + ((activePanel + 1) / panelCount) + ")" }} />
         </div>
+        <span className="stage-count">{String(activePanel + 1).padStart(2, "0")} / {String(panelCount).padStart(2, "0")}</span>
         <button
           className="stage-arrow"
           type="button"
@@ -111,7 +162,7 @@ export function HorizontalExperience({
           onClick={() => goToPanel(activePanel + 1)}
           disabled={activePanel === panelCount - 1}
         >
-          <span aria-hidden="true">→</span>
+          →
         </button>
       </div>
     </div>

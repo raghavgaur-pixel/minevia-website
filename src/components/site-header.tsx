@@ -7,7 +7,7 @@ type SiteHeaderProps = {
 };
 
 const links = [
-  { label: "Discover", href: "/#home" },
+  { label: "Home", href: "/#home" },
   { label: "About", href: "/#vision" },
   { label: "Forums", href: "/forums" },
 ];
@@ -15,34 +15,20 @@ const links = [
 export function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
   return (
     <header className={"site-header " + (variant === "solid" ? "site-header--solid" : "")}>
-      <a className="brand" href="/" aria-label="Minevia home" onClick={closeMenu}>
-        <img src="/minevia-mark.svg" alt="" width="34" height="34" />
+      <a className="brand" href="/" aria-label="Minevia home" onClick={() => setMenuOpen(false)}>
+        <img src="/minevia-mark.svg" alt="" width="32" height="32" />
         <span>MINEVIA</span>
       </a>
-
       <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
         {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={closeMenu}>
-            {link.label}
-          </a>
+          <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</a>
         ))}
       </nav>
-
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-label={menuOpen ? "Close menu" : "Open menu"}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <span />
-        <span />
+      <a className="header-cta" href="/forums">Join the community <span aria-hidden="true">↗</span></a>
+      <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+        <span /><span />
       </button>
     </header>
   );
