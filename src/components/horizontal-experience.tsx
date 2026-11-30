@@ -55,7 +55,7 @@ export function HorizontalExperience({
     const onWheel = (event: WheelEvent) => {
       const target = event.target as HTMLElement | null;
       if (!target || !track.contains(target)) return;
-      if (target.closest("a, button, input, textarea, select, [data-native-scroll]")) return;
+      if (target.closest("input, textarea, select, [data-native-scroll]")) return;
 
       // Horizontal trackpad gestures are already handled by the native scroller.
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.15) return;
