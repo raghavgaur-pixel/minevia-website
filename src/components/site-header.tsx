@@ -2,13 +2,17 @@
 
 import { useState } from "react";
 
+type SiteHeaderProps = {
+  variant?: "overlay" | "solid";
+};
+
 const links = [
-  { label: "The world", href: "#home", index: "01" },
-  { label: "Our vision", href: "#vision", index: "02" },
-  { label: "Community", href: "#community", index: "03" },
+  { label: "Discover", href: "/#home" },
+  { label: "About", href: "/#vision" },
+  { label: "Forums", href: "/forums" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -16,36 +20,19 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="site-header">
-      <a className="brand" href="#home" aria-label="Minevia home" onClick={closeMenu}>
+    <header className={"site-header " + (variant === "solid" ? "site-header--solid" : "")}>
+      <a className="brand" href="/" aria-label="Minevia home" onClick={closeMenu}>
         <img src="/minevia-mark.svg" alt="" width="34" height="34" />
         <span>MINEVIA</span>
-        <i className="brand-dot" aria-hidden="true" />
       </a>
-
-      <div className="header-center">
-        <span className="header-orbit" aria-hidden="true" />
-        <span>AN INDEPENDENT COMMUNITY</span>
-      </div>
 
       <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={closeMenu}>
-            <span className="nav-index">{link.index}</span>
             {link.label}
           </a>
         ))}
-        <a className="mobile-nav-cta" href="#community" onClick={closeMenu}>
-          Explore Minevia <span aria-hidden="true">↗</span>
-        </a>
       </nav>
-
-      <a className="header-cta" href="#community">
-        <span>Explore Minevia</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M4 16 16 4M6 4h10v10" />
-        </svg>
-      </a>
 
       <button
         className="menu-toggle"
